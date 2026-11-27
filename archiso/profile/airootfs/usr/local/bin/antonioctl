@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+    cat <<'HELP'
+antonioctl — AntonioOS desktop shortcuts
+
+  antonioctl about                 Show system details
+  antonioctl wallpaper FILE        Set the wallpaper and refresh Material colors
+  antonioctl help                  Show this help
+HELP
+}
+
+case "${1:-help}" in
+    about)
+        fastfetch
+        ;;
+    wallpaper)
+        if [[ $# -ne 2 || ! -f "$2" ]]; then
+            echo "Usage: antonioctl wallpaper IMAGE_FILE" >&2
+            exit 2
+        fi
+        dms ipc call wallpaper set "$2"
+        ;;
+    help|-h|--help)
+        usage
+        ;;
+    *)
+        echo "Unknown command: $1" >&2
+        usage >&2
+        exit 2
+        ;;
+esac

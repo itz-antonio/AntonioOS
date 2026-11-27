@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+/out/
+/work/
+/work-profile/
+/legacy/hobby-kernel/build/
+*.iso
+*.qcow2
+
+/.profile-build*/

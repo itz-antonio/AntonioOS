@@ -1,0 +1,30 @@
+name: Build AntonioOS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the live image
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          docker run --privileged --rm \
+            -e ANTONIOOS_ALLOW_ROOT_BUILD=1 \
+            -v "$GITHUB_WORKSPACE:/workspace" \
+            -w /workspace \
+            archlinux:latest \
+            bash -lc 'pacman -Syu --noconfirm archiso git && ./scripts/build-iso.sh'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AntonioOS-Arch-x86_64
+          path: out/*.iso
+          if-no-files-found: error
+          compression-level: 0

@@ -1,0 +1,9 @@
+NAME="AntonioOS"
+PRETTY_NAME="AntonioOS — Arch Linux"
+ID=antonioos
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;182;160;255"
+HOME_URL="https://github.com/"
+SUPPORT_URL="https://github.com/"
+BUG_REPORT_URL="https://github.com/"
