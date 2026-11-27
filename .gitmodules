@@ -1,0 +1,3 @@
+[submodule "vendor/impasto"]
+	path = vendor/impasto
+	url = https://github.com/andreumassanet/impasto.git

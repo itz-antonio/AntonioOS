@@ -1,12 +1,14 @@
 # AntonioOS
 
-AntonioOS is an Arch Linux live-desktop project with a custom niri + Dux Shell session, wallpaper-based Material colors, and its own visual identity. It takes inspiration from modern Arch desktops such as [Nebula Linux](https://nebula-linux-os.github.io/Nebula-Linux/), while keeping AntonioOS's own name, artwork, and configuration.
+AntonioOS is an Arch Linux live desktop with [Hyprland](https://hyprland.org/) and the actual [Impasto](https://github.com/andreumassanet/impasto) Quickshell. Its first-run profile uses the AntonioOS wallpaper, Impasto's expandable island at the top, and an auto-hiding dock at the bottom.
 
 ## What is in this project
 
 - **Arch Linux base**, assembled as a live ISO with Archiso.
-- **niri + Dux Shell** for a scrollable Wayland desktop with a modern Material-style panel, launcher, and controls.
-- **matugen** and an original Aurora Violet wallpaper for wallpaper-driven desktop colors.
+- **Hyprland + Impasto** for the dynamic island, launcher, notifications, desktop widgets and settings.
+- **A bottom auto-hiding Impasto dock** with app launchers and running-app indicators.
+- **CoolerControl** for fan and temperature monitoring and compatible hardware control.
+- **Wallpaper-driven colors** and the AntonioOS Aurora Violet wallpaper.
 - **Firefox, Files, a terminal, media and document apps**, network and Bluetooth tools, and Arch's `archinstall` utility.
 - A live `antonio` account that starts the desktop automatically.
 - The earlier Assembly/C hobby kernel preserved in [`legacy/hobby-kernel`](legacy/hobby-kernel/).
@@ -19,6 +21,7 @@ Archiso is designed to build images on Arch Linux. On an Arch machine, install t
 
 ```sh
 sudo pacman -Syu archiso qemu-desktop
+git submodule update --init --recursive
 make build
 ```
 
@@ -36,23 +39,26 @@ If you use another Linux distribution, push this repository to GitHub and run th
 
 ## Desktop controls
 
-- `Super + Space` — open the desktop search
-- `Super + Enter` — open Foot terminal
+- `Super + Space` — open the Impasto launcher
+- `Super + H` — show Impasto's keyboard shortcuts
+- Click or hover on the top island — open its controls and panels
+- `Super + Enter` — open Kitty terminal
 - `Super + E` — open Files
 - `Super + B` — open Firefox
-- `Super + H/J/K/L` — move focus
-- `Super + 1–4` — switch workspace
 - `Super + Q` — close the focused window
 
-Change the wallpaper and matching colors from the Dux Shell settings, or use:
+Change the wallpaper and matching colors from Impasto's settings, or use:
 
 ```sh
 antonioctl wallpaper /path/to/image.png
 ```
 
+CoolerControl starts its system daemon at boot and is pinned to the Impasto dock. You can also open it with `antonioctl fans`. Fan control depends on hardware support exposed by your Linux kernel. Check CoolerControl's Hardware Support page, then create and verify a fan profile for your machine; AntonioOS does not apply an untested fan curve automatically.
+
 ## Build pieces
 
 - `archiso/profile/` — Archiso profile, package set, live user, desktop config, and branding
+- `vendor/impasto/` — pinned upstream Impasto source, included under its GPL-3.0 license
 - `scripts/build-iso.sh` — copy Arch's official releng profile and build AntonioOS
 - `scripts/run-vm.sh` — boot the ISO with QEMU
 - `.github/workflows/build-iso.yml` — build the image on GitHub Actions
@@ -62,4 +68,4 @@ antonioctl wallpaper /path/to/image.png
 
 ## Notes
 
-Arch is a rolling-release distribution, so the image pulls current packages when it is built. AntonioOS is an independent project and is not an official Arch Linux release. It uses third-party desktop projects such as niri and Dux Shell under their own licenses.
+Arch is a rolling-release distribution, so the image pulls current packages when it is built. AntonioOS is an independent project and is not an official Arch Linux release. Impasto is included as a pinned submodule and remains under its upstream GPL-3.0 license; AntonioOS's own files use the license in `LICENSE`.

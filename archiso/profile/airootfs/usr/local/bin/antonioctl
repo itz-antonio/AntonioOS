@@ -6,7 +6,8 @@ usage() {
 antonioctl — AntonioOS desktop shortcuts
 
   antonioctl about                 Show system details
-  antonioctl wallpaper FILE        Set the wallpaper and refresh Material colors
+  antonioctl wallpaper FILE        Set the wallpaper and its matching colors
+  antonioctl fans                   Open the fan control app
   antonioctl help                  Show this help
 HELP
 }
@@ -20,7 +21,14 @@ case "${1:-help}" in
             echo "Usage: antonioctl wallpaper IMAGE_FILE" >&2
             exit 2
         fi
-        dms ipc call wallpaper set "$2"
+        exec impasto wallpaper set "$2"
+        ;;
+    fans)
+        if command -v coolercontrol >/dev/null 2>&1; then
+            exec coolercontrol
+        fi
+        echo "CoolerControl is not installed." >&2
+        exit 1
         ;;
     help|-h|--help)
         usage

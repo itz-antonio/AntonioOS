@@ -5,6 +5,13 @@ ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 RELENG_PROFILE="/usr/share/archiso/configs/releng"
 WORK_DIR="${WORK_DIR:-$ROOT_DIR/work}"
 OUTPUT_DIR="${OUTPUT_DIR:-$ROOT_DIR/out}"
+IMPASTO_SOURCE="$ROOT_DIR/vendor/impasto"
+
+if [[ ! -f "$IMPASTO_SOURCE/LICENSE" || ! -f "$IMPASTO_SOURCE/home/.config/quickshell/shell.qml" ]]; then
+    echo "Impasto is a Git submodule and its source is not checked out." >&2
+    echo "Run: git submodule update --init vendor/impasto" >&2
+    exit 1
+fi
 
 "$ROOT_DIR/scripts/validate-profile.sh"
 
@@ -24,6 +31,18 @@ trap 'rm -rf -- "$PROFILE_WORK"' EXIT
 mkdir -p "$WORK_DIR" "$OUTPUT_DIR"
 cp -a "$RELENG_PROFILE/." "$PROFILE_WORK/"
 cp -a "$ROOT_DIR/archiso/profile/." "$PROFILE_WORK/"
+
+# Install Impasto's own Hyprland + Quickshell shell, user assets and bundled
+# example profiles into the live account. The AntonioOS profile sorts first,
+# so it is the first-run profile while retaining the user's existing wallpaper.
+LIVE_HOME="$PROFILE_WORK/airootfs/home/antonio"
+mkdir -p "$LIVE_HOME/.config" "$LIVE_HOME/.local/bin" "$LIVE_HOME/.local/share"
+cp -a "$IMPASTO_SOURCE/home/.config/hypr" "$LIVE_HOME/.config/"
+cp -a "$IMPASTO_SOURCE/home/.config/quickshell" "$LIVE_HOME/.config/"
+cp -a "$IMPASTO_SOURCE/home/.local/bin/." "$LIVE_HOME/.local/bin/"
+cp -a "$IMPASTO_SOURCE/home/.local/share/." "$LIVE_HOME/.local/share/"
+install -Dm644 "$IMPASTO_SOURCE/LICENSE" "$PROFILE_WORK/airootfs/usr/share/licenses/impasto/LICENSE"
+install -Dm644 "$IMPASTO_SOURCE/README.md" "$PROFILE_WORK/airootfs/usr/share/doc/impasto/README.md"
 
 # Replace Arch branding in the inherited boot menus while keeping the Arch base.
 menu_list="$(mktemp)"
