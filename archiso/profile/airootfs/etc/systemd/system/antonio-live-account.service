@@ -1,0 +1,12 @@
+[Unit]
+Description=Set the AntonioOS live-session unlock password
+After=systemd-sysusers.service
+Before=getty@tty1.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/antonio-live-account-setup
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

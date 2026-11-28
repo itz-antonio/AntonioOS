@@ -8,7 +8,7 @@ AntonioOS is an Arch Linux live desktop with [Hyprland](https://hyprland.org/) a
 - **Hyprland + Impasto** for the dynamic island, launcher, notifications, desktop widgets and settings.
 - **A bottom auto-hiding Impasto dock** with app launchers and running-app indicators.
 - **CoolerControl** for fan and temperature monitoring and compatible hardware control.
-- **Wallpaper-driven colors** and the AntonioOS Aurora Violet wallpaper.
+- **Wallpaper-driven colors** and the Zelda image supplied for this build.
 - **Firefox, Files, a terminal, media and document apps**, network and Bluetooth tools, and Arch's `archinstall` utility.
 - A live `antonio` account that starts the desktop automatically.
 - The earlier Assembly/C hobby kernel preserved in [`legacy/hobby-kernel`](legacy/hobby-kernel/).
@@ -46,6 +46,8 @@ If you use another Linux distribution, push this repository to GitHub and run th
 - `Super + E` — open Files
 - `Super + B` — open Firefox
 - `Super + Q` — close the focused window
+- Move the pointer to the bottom edge — show the app dock
+- Click the System chip on the island — see CPU, memory, storage, network and temperatures
 
 Change the wallpaper and matching colors from Impasto's settings, or use:
 
@@ -54,6 +56,8 @@ antonioctl wallpaper /path/to/image.png
 ```
 
 CoolerControl starts its system daemon at boot and is pinned to the Impasto dock. You can also open it with `antonioctl fans`. Fan control depends on hardware support exposed by your Linux kernel. Check CoolerControl's Hardware Support page, then create and verify a fan profile for your machine; AntonioOS does not apply an untested fan curve automatically.
+
+The live `antonio` account uses `antonio` as its screen-lock password. Change it with `passwd` for the current session. The live password resets when the computer reboots; Archinstall asks you to create credentials for an installed system.
 
 ## Build pieces
 
@@ -64,7 +68,7 @@ CoolerControl starts its system daemon at boot and is pinned to the Impasto dock
 - `.github/workflows/build-iso.yml` — build the image on GitHub Actions
 - `legacy/hobby-kernel/` — the original Multiboot Assembly/C kernel
 
-![AntonioOS Aurora Violet wallpaper](archiso/profile/airootfs/usr/share/backgrounds/antonioos/antonio-nebula.png)
+![AntonioOS wallpaper supplied by the user](archiso/profile/airootfs/usr/share/backgrounds/antonioos/zelda.jpg)
 
 ## Notes
 

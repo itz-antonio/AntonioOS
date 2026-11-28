@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# The live account autologs in. Give its screen lock a known password only
+# while the account has no usable password; never replace one the user set.
+state="$(passwd -S antonio | awk '{print $2}')"
+if [[ "$state" == "L" || "$state" == "NP" ]]; then
+    printf 'antonio:antonio\n' | chpasswd
+fi

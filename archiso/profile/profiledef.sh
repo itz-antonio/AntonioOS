@@ -23,6 +23,7 @@ file_permissions=(
   ["/home/antonio/.local/share/impasto/profiles/"]="1000:1000:0750"
   ["/home/antonio/.local/share/wallpapers/"]="1000:1000:0750"
   ["/usr/local/bin/antonioctl"]="0:0:755"
+  ["/usr/local/bin/antonio-live-account-setup"]="0:0:755"
   ["/root"]="0:0:750"
   ["/root/.automated_script.sh"]="0:0:755"
 )

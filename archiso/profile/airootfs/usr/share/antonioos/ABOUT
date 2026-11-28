@@ -1,6 +1,11 @@
 AntonioOS is a personal Arch Linux desktop project.
 
 Desktop: Hyprland + Impasto (Quickshell)
-Theme: Aurora Violet, with a wallpaper-derived palette
+Theme: Impasto with a wallpaper-derived palette
 Live account: antonio
+Live unlock password: antonio (change it with `passwd`; live media resets on reboot)
 Package manager: pacman
+
+Apps: press Super+Space or use the bottom dock. The System chip on the island
+opens CPU, memory, storage, network and temperature details.
+Fan control: open CoolerControl from the dock or run `antonioctl fans`.

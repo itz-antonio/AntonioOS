@@ -1,19 +1,25 @@
 {
   "impasto": 1,
   "name": "AntonioOS",
-  "wallpaper": "/usr/share/backgrounds/antonioos/antonio-nebula.png",
+  "wallpaper": "/usr/share/backgrounds/antonioos/zelda.jpg",
   "palette": "adaptive",
   "settings": {
     "barStyle": "island",
     "islandAttached": true,
+    "motionScale": 70,
+    "motionCurve": "OutQuint",
+    "animationPreset": "snappy",
     "barLeft": ["workspaces", "launcher"],
-    "barRight": ["notifications", "network", "bluetooth", "volume", "battery"],
+    "barRight": ["stats", "notifications", "network", "bluetooth", "volume", "battery"],
     "dockEdge": "bottom",
     "dockAutohide": true,
     "dockPinned": [
       "kitty.desktop",
       "org.gnome.Nautilus.desktop",
       "firefox.desktop",
+      "org.gnome.Calculator.desktop",
+      "org.gnome.TextEditor.desktop",
+      "org.gnome.Loupe.desktop",
       "org.coolercontrol.CoolerControl.desktop"
     ]
   }

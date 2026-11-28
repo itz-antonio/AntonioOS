@@ -41,6 +41,34 @@ cp -a "$IMPASTO_SOURCE/home/.config/hypr" "$LIVE_HOME/.config/"
 cp -a "$IMPASTO_SOURCE/home/.config/quickshell" "$LIVE_HOME/.config/"
 cp -a "$IMPASTO_SOURCE/home/.local/bin/." "$LIVE_HOME/.local/bin/"
 cp -a "$IMPASTO_SOURCE/home/.local/share/." "$LIVE_HOME/.local/share/"
+
+# Let the island and desktop settle before indexing installed apps. The dock
+# fills in its icons shortly afterward, and LauncherPanel refreshes immediately
+# when opened if the user asks for apps first.
+python3 - "$LIVE_HOME/.config/quickshell/services/LauncherService.qml" <<'PY'
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+before = '''readonly property Process applicationsProcess: Process {
+        command: [Quickshell.shellPath("scripts/applications.py")]
+        running: true'''
+after = '''readonly property Timer appIndexWarmup: Timer {
+        interval: 1200
+        running: true
+        repeat: false
+        onTriggered: root.applicationsProcess.running = true
+    }
+
+    readonly property Process applicationsProcess: Process {
+        command: [Quickshell.shellPath("scripts/applications.py")]
+        running: false'''
+if before not in text:
+    raise SystemExit("Could not defer the Impasto app index safely")
+path.write_text(text.replace(before, after, 1), encoding="utf-8")
+PY
+
 install -Dm644 "$IMPASTO_SOURCE/LICENSE" "$PROFILE_WORK/airootfs/usr/share/licenses/impasto/LICENSE"
 install -Dm644 "$IMPASTO_SOURCE/README.md" "$PROFILE_WORK/airootfs/usr/share/doc/impasto/README.md"
 
