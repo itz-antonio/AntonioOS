@@ -1,7 +1,7 @@
 {
   "impasto": 1,
   "name": "AntonioOS",
-  "wallpaper": "/usr/share/backgrounds/antonioos/zelda.jpg",
+  "wallpaper": "~/.local/share/wallpapers/zelda.jpg",
   "palette": "adaptive",
   "settings": {
     "barStyle": "island",
