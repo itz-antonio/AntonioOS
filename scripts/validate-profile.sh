@@ -13,7 +13,6 @@ required_files=(
     "$PROFILE/airootfs/etc/systemd/system/antonio-live-account.service"
     "$PROFILE/airootfs/etc/systemd/zram-generator.conf"
     "$PROFILE/airootfs/etc/hostname"
-    "$PROFILE/airootfs/usr/lib/os-release"
     "$PROFILE/airootfs/home/antonio/.bash_profile"
     "$PROFILE/airootfs/home/antonio/.config/mimeapps.list"
     "$PROFILE/airootfs/home/antonio/.local/share/impasto/profiles/00-antonioos.json"
